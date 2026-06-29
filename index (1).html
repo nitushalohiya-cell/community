@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community AI Brain — Every Resident Becomes a Sensor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="aurora">
+  <div class="aurora__blob aurora__blob--1"></div>
+  <div class="aurora__blob aurora__blob--2"></div>
+  <div class="aurora__blob aurora__blob--3"></div>
+  <div class="aurora__blob aurora__blob--4"></div>
+  <div class="aurora__blob aurora__blob--5"></div>
+</div>
+<div class="grain"></div>
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<nav class="nav">
+  <div class="wrap nav__inner">
+    <a href="#top" class="nav__brand">
+      <span class="nav__mark" data-icon="mappin"></span>
+      <span class="nav__word">Community AI Brain</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="#pipeline">How it works</a></li>
+      <li><a href="#intake">Live intake</a></li>
+      <li><a href="#signals">Signals</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#stack">Stack</a></li>
+    </ul>
+    <a href="#intake" class="nav__cta">Live demo</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero__glow"></div>
+  <div class="hero__canvas-wrap">
+    <canvas id="hero-canvas"></canvas>
+  </div>
+  <div class="wrap hero__content">
+    <span class="hero__badge"><i></i>Civic-tech hackathon — live demo build</span>
+    <h1 class="hero__title">Every resident becomes<br>a <span class="grad-text">sensor</span> for their community.</h1>
+    <p class="hero__sub">Send a voice note, a photo, or a text. The system reads it, finds where it happened, and tells the right department what to do next — before a hundred separate complaints pile up.</p>
+    <div class="hero__ctas">
+      <a href="#intake" class="btn btn--primary">See it read a report ↓</a>
+      <a href="#pipeline" class="btn btn--ghost">View the pipeline</a>
+    </div>
+    <div class="hero__chips">
+      <span class="chip"><i style="background:var(--water)"></i>Category: Water</span>
+      <span class="chip"><i style="background:var(--priority)"></i>Priority: High</span>
+      <span class="chip"><i style="background:var(--resolved)"></i>Confidence: 97%</span>
+      <span class="chip"><i style="background:var(--violet)"></i>Ward 18, predicted risk</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="problem__layout reveal">
+        <div>
+          <p class="eyebrow"><i style="background:var(--priority)"></i>Why this exists</p>
+          <h2 class="heading heading--lg">Most problems get reported a hundred times before anyone acts.</h2>
+          <p class="body-text">A flooded road or a dry tap gets posted separately, in different apps, in different words, by every household it affects. Someone on staff has to read all of it by hand and decide what's urgent — while a real emergency sits in the same queue as everything else.</p>
+        </div>
+        <div class="bubble-field">
+          <div class="bubble-field__item glass" style="top:4%; left:6%; transform:rotate(-3deg); border-color:rgba(56,189,248,0.4);">"No water since morning, ward 18"</div>
+          <div class="bubble-field__item glass" style="top:30%; left:38%; transform:rotate(2deg); border-color:rgba(255,90,60,0.4);">"Tap is completely dry near the school"</div>
+          <div class="bubble-field__item glass" style="top:8%; left:58%; transform:rotate(-1deg); border-color:rgba(251,191,36,0.4);">"Water supply stopped 3 days ago"</div>
+          <div class="bubble-field__item glass" style="top:58%; left:14%; transform:rotate(3deg); border-color:rgba(167,139,250,0.4);">"Pipeline issue near govt school?"</div>
+          <div class="bubble-field__item glass" style="top:68%; left:48%; transform:rotate(-2deg); border-color:rgba(52,211,153,0.4);">"Same water problem again this week"</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pipeline">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow"><i style="background:var(--violet)"></i>The pipeline</p>
+        <h2 class="heading heading--lg">From a voice note to a department inspection.</h2>
+        <p class="body-text">Five steps turn a single message into a tracked, prioritized case — without anyone re-typing it.</p>
+      </div>
+      <div class="pipeline__list reveal">
+        <div class="pipeline__step glass accent-teal">
+          <span class="icon-badge" data-icon="mic"></span>
+          <h3 class="step__title">01 — Capture</h3>
+          <p class="step__desc">Text, a voice note, or a photo — in whatever language the resident speaks.</p>
+        </div>
+        <div class="pipeline__step glass accent-violet">
+          <span class="icon-badge" data-icon="spark"></span>
+          <h3 class="step__title">02 — Understand</h3>
+          <p class="step__desc">Gemini tags the category, judges urgency, and finds the location.</p>
+        </div>
+        <div class="pipeline__step glass accent-coral">
+          <span class="icon-badge" data-icon="layers"></span>
+          <h3 class="step__title">03 — Cluster</h3>
+          <p class="step__desc">A hundred reports about the same problem become one case, not a hundred tickets.</p>
+        </div>
+        <div class="pipeline__step glass accent-yellow">
+          <span class="icon-badge" data-icon="gauge"></span>
+          <h3 class="step__title">04 — Prioritize</h3>
+          <p class="step__desc">People affected, children involved, and nearby schools or hospitals add up to one score.</p>
+        </div>
+        <div class="pipeline__step glass accent-green">
+          <span class="icon-badge" data-icon="send"></span>
+          <h3 class="step__title">05 — Act</h3>
+          <p class="step__desc">A department gets a ticket, and the resident sees the status change.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="intake">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow"><i style="background:var(--water)"></i>See it work</p>
+        <h2 class="heading heading--lg">One sentence in. A structured case out.</h2>
+        <p class="body-text">Move your cursor over the result — it's the same case, ready for inspection. (Drag the scene above to look around, too.)</p>
+      </div>
+      <div class="intake__grid reveal">
+        <div class="bubble-stack">
+          <div class="bubble glass">
+            <span class="icon-badge icon-badge--sm accent-teal" data-icon="mic"></span>
+            <div>
+              <p class="bubble__meta">voice note · 0:08 · ward 18</p>
+              <p class="bubble__text">"There's dirty water near the school."</p>
+            </div>
+          </div>
+          <p class="arrow-down">↓ read, tagged, and located in under a second</p>
+        </div>
+        <div class="case-wrap">
+          <div class="case-card glass" id="tilt-card">
+            <div class="case-card__top">
+              <span class="case-card__id">CASE #1842 — WARD 18</span>
+              <span class="case-card__status">HIGH</span>
+            </div>
+            <div class="case-card__row"><span class="case-card__label">CATEGORY</span><span class="case-card__value">Water</span></div>
+            <div class="case-card__row"><span class="case-card__label">PRIORITY</span><span class="case-card__value">High</span></div>
+            <div class="case-card__row"><span class="case-card__label">CONFIDENCE</span><span class="case-card__value">97%</span></div>
+            <div class="case-card__row"><span class="case-card__label">AFFECTED AREA</span><span class="case-card__value">Ward 18, near Govt. School</span></div>
+            <div class="case-card__row"><span class="case-card__label">SUGGESTED ACTION</span><span class="case-card__value">Water department inspection</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="signals">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow"><i style="background:var(--education)"></i>Duplicate detection</p>
+        <h2 class="heading heading--lg">A hundred complaints become one crisis.</h2>
+        <p class="body-text">Instead of a staff member scrolling through a hundred near-identical reports, the system folds them into a single case the moment a pattern shows up.</p>
+      </div>
+      <div class="signal__wrap reveal">
+        <div class="funnel glass" id="funnel"></div>
+        <div class="legend">
+          <p class="eyebrow" style="margin-bottom:18px;"><i style="background:var(--text-faint)"></i>What the colors mean on the map</p>
+          <div class="legend__item"><span class="legend__swatch" style="background:var(--priority)"></span>Red — high priority, needs action now</div>
+          <div class="legend__item"><span class="legend__swatch" style="background:var(--resolved)"></span>Green — resolved</div>
+          <div class="legend__item"><span class="legend__swatch" style="background:var(--water)"></span>Blue — water issue</div>
+          <div class="legend__item"><span class="legend__swatch" style="background:var(--education)"></span>Yellow — education issue</div>
+          <div class="legend__item"><span class="legend__swatch" style="background:var(--violet)"></span>Violet — AI-predicted, not yet reported</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow"><i style="background:var(--priority)"></i>Proactive, not reactive</p>
+        <h2 class="heading heading--lg">The crisis nobody called in yet.</h2>
+        <p class="body-text">Most residents never file a report at all. The system adds up quieter signals from across the ward before the loud version of the problem arrives.</p>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline__item">
+          <span class="icon-badge icon-badge--sm accent-teal" data-icon="commentdots"></span>
+          <p class="timeline__text">2 official complaints about water pressure this week</p>
+        </div>
+        <div class="timeline__item">
+          <span class="icon-badge icon-badge--sm accent-teal" data-icon="chatbubbles"></span>
+          <p class="timeline__text">Nearby residents mention shortages in passing, never as a formal report</p>
+        </div>
+        <div class="timeline__item">
+          <span class="icon-badge icon-badge--sm accent-yellow" data-icon="school"></span>
+          <p class="timeline__text">School attendance in the ward drops for three straight days</p>
+        </div>
+        <div class="timeline__item">
+          <span class="icon-badge icon-badge--sm accent-violet" data-icon="suncloud"></span>
+          <p class="timeline__text">Weather forecast shows a heatwave arriving this week</p>
+        </div>
+        <div class="timeline__item timeline__item--final">
+          <span class="icon-badge icon-badge--sm accent-coral" data-icon="bell"></span>
+          <p class="timeline__text">Predicted: water crisis risk for 300+ residents in Ward 18</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dashboard">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow"><i style="background:var(--resolved)"></i>For the person who has to act</p>
+        <h2 class="heading heading--lg">A dashboard that opens with the one thing that matters.</h2>
+        <p class="body-text">No table to sort through first. The officer's morning briefing already knows what's urgent.</p>
+      </div>
+      <div class="dashboard__layout reveal">
+        <div>
+          <div class="briefing glass">
+            <p class="briefing__head">DAILY BRIEFING — 06:00</p>
+            <h3 class="briefing__greet">Good morning.</h3>
+            <ul class="briefing__list">
+              <li><span class="icon-badge icon-badge--sm accent-teal" data-icon="droplet"></span>12 water complaints overnight</li>
+              <li><span class="icon-badge icon-badge--sm accent-coral" data-icon="cloudrain"></span>3 active flood alerts</li>
+              <li><span class="icon-badge icon-badge--sm accent-violet" data-icon="bell"></span>Hospital reports a medicine shortage</li>
+              <li><span class="icon-badge icon-badge--sm accent-yellow" data-icon="school"></span>School attendance dropped in two wards</li>
+            </ul>
+            <span class="briefing__priority">TOP PRIORITY: WARD 18</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat glass accent-teal"><p class="stat__label">COMMUNITY HEALTH SCORE</p><p class="stat__value">72</p></div>
+            <div class="stat glass accent-coral"><p class="stat__label">GARBAGE INDEX</p><p class="stat__value">41</p></div>
+            <div class="stat glass accent-green"><p class="stat__label">VOLUNTEERS AVAILABLE</p><p class="stat__value">18</p></div>
+            <div class="stat glass accent-coral"><p class="stat__label">PENDING ISSUES</p><p class="stat__value">204</p></div>
+            <div class="stat glass accent-green"><p class="stat__label">RESOLVED THIS WEEK</p><p class="stat__value">96</p></div>
+            <div class="stat glass accent-violet"><p class="stat__label">PREDICTED RISKS</p><p class="stat__value">3</p></div>
+          </div>
+        </div>
+        <div class="officer-illo glass">
+          <span class="icon-badge" data-icon="monitor" style="width:64px;height:64px;border-radius:14px;"></span>
+          <span class="icon-badge accent-violet" data-icon="person" style="width:48px;height:48px;border-radius:50%;"></span>
+          <p class="officer-illo__caption">One screen. One ward officer.<br>Everything already sorted by what matters first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stack">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow"><i style="background:var(--water)"></i>How it's built</p>
+        <h2 class="heading heading--lg">Five layers, one weekend to wire up.</h2>
+      </div>
+      <div class="arch-grid reveal">
+        <div class="arch">
+          <div class="arch__node glass accent-teal">
+            <span class="icon-badge icon-badge--sm accent-teal" data-icon="person"></span>
+            <div><p class="arch__node-title">RESIDENT</p><p class="arch__node-sub">Text, voice, or image</p></div>
+          </div>
+          <div class="arch__connector"></div>
+          <div class="arch__node glass accent-violet">
+            <span class="icon-badge icon-badge--sm accent-violet" data-icon="spark"></span>
+            <div><p class="arch__node-title">AI PROCESSING — GEMINI</p><p class="arch__node-sub">Extract · translate · classify · prioritize</p></div>
+          </div>
+          <div class="arch__connector"></div>
+          <div class="arch__node glass accent-coral">
+            <span class="icon-badge icon-badge--sm accent-coral" data-icon="database"></span>
+            <div><p class="arch__node-title">COMMUNITY DATABASE</p><p class="arch__node-sub">Clustering · heatmap · recommendations · trends</p></div>
+          </div>
+          <div class="arch__connector"></div>
+          <div class="arch__node glass accent-yellow">
+            <span class="icon-badge icon-badge--sm accent-yellow" data-icon="monitor"></span>
+            <div><p class="arch__node-title">DASHBOARD</p><p class="arch__node-sub">Citizens · NGOs · government</p></div>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow"><i style="background:var(--violet)"></i>Tech stack</p>
+          <p class="body-text" style="margin-bottom:0;">Built for a 24–48 hour build window, not a six-month roadmap.</p>
+          <div class="stack-row">
+            <span class="stack-chip">Flutter / React</span>
+            <span class="stack-chip">Gemini API</span>
+            <span class="stack-chip">Firebase</span>
+            <span class="stack-chip">Google Maps</span>
+            <span class="stack-chip">Whisper</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow"><i style="background:var(--education)"></i>What else we sketched</p>
+        <h2 class="heading heading--lg">Nine other ways the same idea could ship.</h2>
+        <p class="body-text">This build focuses on one polished path. These were the other directions on the table.</p>
+      </div>
+      <div class="idea-row reveal">
+        <div class="idea-card glass accent-violet"><span class="icon-badge" data-icon="mappin"></span><h3 class="idea-card__title">Digital Twin</h3><p class="idea-card__desc">A live map of the whole community, predicting which area needs attention next.</p></div>
+        <div class="idea-card glass accent-teal"><span class="icon-badge" data-icon="chatbubbles"></span><h3 class="idea-card__title">NeighbourGPT</h3><p class="idea-card__desc">Ask the neighborhood instead of Google: "Which road floods every year?"</p></div>
+        <div class="idea-card glass accent-coral"><span class="icon-badge" data-icon="heart"></span><h3 class="idea-card__title">Volunteer Matcher</h3><p class="idea-card__desc">An elderly resident needs medicine — the nearest volunteer is found automatically.</p></div>
+        <div class="idea-card glass accent-yellow"><span class="icon-badge" data-icon="clipboard"></span><h3 class="idea-card__title">Smart Survey</h3><p class="idea-card__desc">"Tell me about your neighborhood" replaces a boring form, AI extracts the issues.</p></div>
+        <div class="idea-card glass accent-green"><span class="icon-badge" data-icon="cloudrain"></span><h3 class="idea-card__title">Need Predictor</h3><p class="idea-card__desc">Mosquito complaints plus a rain forecast raise a dengue outbreak alert early.</p></div>
+        <div class="idea-card glass accent-violet"><span class="icon-badge" data-icon="exchange"></span><h3 class="idea-card__title">Resource Exchange</h3><p class="idea-card__desc">A spare wheelchair finds the person who needs it — no NGO required.</p></div>
+        <div class="idea-card glass accent-teal"><span class="icon-badge" data-icon="barchart"></span><h3 class="idea-card__title">Priority Score</h3><p class="idea-card__desc">A formula replaces first-come-first-served for what gets fixed first.</p></div>
+        <div class="idea-card glass accent-coral"><span class="icon-badge" data-icon="network"></span><h3 class="idea-card__title">Knowledge Graph</h3><p class="idea-card__desc">No water → school closes → attendance drops. One connected picture.</p></div>
+        <div class="idea-card glass accent-yellow"><span class="icon-badge" data-icon="sunrise"></span><h3 class="idea-card__title">Community Copilot</h3><p class="idea-card__desc">The officer's morning briefing, generated automatically every day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:none; padding-top:0;">
+    <div class="wrap">
+      <div class="closing glass reveal">
+        <div class="closing__glow"></div>
+        <div class="closing__inner">
+          <h2>From a hundred complaints to one clear action.</h2>
+          <p>Built in 48 hours to show what civic reporting looks like when AI does the reading, the sorting, and the prioritizing.</p>
+          <a href="#top" class="btn btn--primary">Back to the top ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__thesis">
+      <span>CAPTURE</span> → <span>UNDERSTAND</span> → <span>PRIORITIZE</span> → <span>ACT</span> → <span>MEASURE IMPACT</span>
+    </div>
+    <div class="footer__meta">
+      <span>COMMUNITY AI BRAIN</span>
+      <span>BUILT FOR A 24–48 HOUR CIVIC-TECH HACKATHON</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>
